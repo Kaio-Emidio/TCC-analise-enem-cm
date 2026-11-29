@@ -36,3 +36,36 @@ div[data-testid="stDialog"] div:has(> div[role="dialog"]) {
 div[data-testid="stDialog"] div[role="dialog"] {
     margin: 0 !important;
 }
+
+/* Reduz o espaço vazio no topo da página */
+/* .block-container {
+    padding-top: 3rem;
+} */
+
+/* Fundo cinza claro para os cards (header, gráficos e textos explicativos) */
+div[class*="st-key-item_"] {
+    background-color: #262730 !important;
+    border-radius: 10px !important;
+    padding: 1rem !important;
+}
+
+/* Centraliza os modais (@st.dialog) no meio da tela */
+div[data-testid="stDialog"] div:has(> div[role="dialog"]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+}
+
+div[data-testid="stDialog"] div[role="dialog"] {
+    margin: 0 !important;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Justifica textos e itens de lista */
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] li,
+div[data-testid="stCaptionContainer"] p {
+    text-align: justify;
+}
