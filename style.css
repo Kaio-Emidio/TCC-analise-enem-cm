@@ -69,3 +69,9 @@ div[data-testid="stMarkdownContainer"] li,
 div[data-testid="stCaptionContainer"] p {
     text-align: justify;
 }
+
+/* Remove o menu superior direito (onde fica a troca de tema) */
+#MainMenu,
+div[data-testid="stMainMenu"] {
+    display: none;
+}

@@ -1,11 +1,11 @@
 import math
-
 import numpy as np
 import pandas as pd
 import streamlit as st
 from fastparquet import ParquetFile
 from processamento_de_dados.Filtrar import Filtrar
 from config import Config
+
 
 class Dados:
     @staticmethod
@@ -17,7 +17,8 @@ class Dados:
             'Matemática',
         ]
         zeros_por_aluno = df[colunas_objetivas].eq(0).sum(axis=1)
-        return df.loc[zeros_por_aluno < 2]
+        faltas_por_aluno = df[colunas_objetivas].isna().sum(axis=1)
+        return df.loc[(zeros_por_aluno < 2) & (faltas_por_aluno < 2)]
 
     @staticmethod
     def tratar_zeros_redacao_como_ausentes(df: pd.DataFrame) -> pd.DataFrame:
@@ -89,7 +90,8 @@ class Dados:
             yield bloco
 
     @staticmethod
-    def estatistica(df):
+    @st.cache_data(show_spinner=False)
+    def estatistica(df: pd.DataFrame) -> dict:
         df = Dados.filtrar_alunos_por_notas_objetivas(df)
         df = Dados.tratar_zeros_redacao_como_ausentes(df)
         disciplinas = [
@@ -97,22 +99,16 @@ class Dados:
             'Ciências Humanas',
             'Linguagens e Códigos',
             'Matemática',
-            'Redação'
+            'Redação',
         ]
         colunas_enem = disciplinas + ['Geral']
 
         resultado = {}
 
-        progress_bar = st.progress(0.0)
-        status_text = st.empty()
-        passo_progresso = 1.0 / len(colunas_enem)
-        progresso_atual = 0.0
-
         for coluna in colunas_enem:
-            status_text.text(f"Analisando notas de {coluna}...")
             if coluna == 'Geral':
                 media_alunos = df[disciplinas].mean(axis=1)
-                
+
                 resultado[coluna] = {
                     'media': float(media_alunos.mean().round(2)),
                     'mediana': float(media_alunos.median()),
@@ -125,16 +121,10 @@ class Dados:
                     'desvio_padrao': float(df[coluna].std()),
                 }
 
-            progresso_atual = min(1.0, progresso_atual + passo_progresso)
-            progress_bar.progress(progresso_atual)
-
-        status_text.empty()
-        progress_bar.empty()
-
         return resultado
 
     @staticmethod
-    @st.cache_data
+    @st.cache_data(show_spinner=False)
     def medias_por_municipio(cidades: list, ano: int) -> pd.DataFrame:
         colunas_notas = [
             'Ciências da Natureza',
@@ -155,7 +145,7 @@ class Dados:
         return df.groupby('Município', as_index=False)[colunas_notas].mean()
 
     @staticmethod
-    @st.cache_data
+    @st.cache_data(show_spinner=False)
     def media_materias_por_cidade_ano(cidades: list, anos: list) -> pd.DataFrame:
         colunas_objetivas = [
             'Ciências da Natureza',
@@ -169,7 +159,7 @@ class Dados:
             colunas_notas
             + ['Município da Prova', 'Dependência administrativa']
         )
-        
+
         resultados = []
 
         for ano in anos:
@@ -219,8 +209,6 @@ class Dados:
                     contagens_parciais.append(contagens)
 
                 df_notas = Dados.filtrar_alunos_por_notas_objetivas(df)
-                faltas = df_notas[colunas_objetivas].isna().sum(axis=1)
-                df_notas = df_notas.loc[faltas < 2]
                 if not df_notas.empty:
                     estatisticas_notas = {}
                     for coluna in colunas_notas:
@@ -311,13 +299,12 @@ class Dados:
             return pd.DataFrame(columns=colunas_finais)
 
         df_final = pd.concat(resultados, ignore_index=True)
-        
+
         # Arredonda valores para 2 casas decimais
         cols_num = ['Geral'] + colunas_notas
         df_final[cols_num] = df_final[cols_num].round(2)
 
         return df_final
-
 
     # ------------------------------------------------------------------
     # Medidas de tendência (Kendall e Sen)

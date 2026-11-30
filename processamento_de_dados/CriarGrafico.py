@@ -3,12 +3,10 @@ from processamento_de_dados.Filtrar import Filtrar
 import plotly.express as px
 import pandas as pd
 
+
 class CriarGrafico:
     @staticmethod
     def linha(cidades: list, anos: list, materia: str = 'Geral'):
-        # o eixo x será os anos selecionados
-        # o eixo y será a nota
-        # cada cidade terá uma linha individual
         medias_gerais = Dados.media_materias_por_cidade_ano(
             cidades=cidades, anos=anos
         )
@@ -16,64 +14,26 @@ class CriarGrafico:
         if medias_gerais.empty:
             return px.line(title='Nenhum dado encontrado')
 
-        # --- CASO 1: Selecionou "Todas as Disciplinas" ---
-        if materia == 'Todas':
-            disciplinas = [
-                'Ciências da Natureza',
-                'Ciências Humanas',
-                'Linguagens e Códigos',
-                'Matemática',
-                'Redação',
-            ]
-
-            # Transforma as colunas das matérias em linhas (formato longo)
-            df_longo = medias_gerais.melt(
-                id_vars=['Ano', 'Município'],
-                value_vars=disciplinas,
-                var_name='Disciplina',
-                value_name='Nota Média',
-            )
-
-            # Se houver mais de uma cidade selecionada, agrupa/distingue o rótulo
-            if len(cidades) > 1:
-                df_longo['Legenda'] = (
-                    df_longo['Município'] + ' - ' + df_longo['Disciplina']
-                )
-                cor = 'Legenda'
-            else:
-                cor = 'Disciplina'
-
-            figura = px.line(
-                df_longo,
-                x='Ano',
-                y='Nota Média',
-                color=cor,
-                markers=True,
-                title='Evolução Temporal - Todas as Disciplinas',
-            )
-
-        # --- CASO 2: Selecionou uma matéria específica ou "Geral" ---
-        else:
-            figura = px.line(
-                medias_gerais,
-                x='Ano',
-                y=materia,
-                color='Município',
-                line_group='Município',
-                markers=True,
-                labels={
-                    'Ano': 'Ano',
-                    materia: f'Nota média ({materia})',
-                    'Município': 'Município',
-                },
-                title=f'Média das notas por município e ano - {materia}',
-            )
+        figura = px.line(
+            medias_gerais,
+            x='Ano',
+            y=materia,
+            color='Município',
+            line_group='Município',
+            markers=True,
+            labels={
+                'Ano': 'Ano',
+                materia: f'Nota média ({materia})',
+                'Município': 'Município',
+            },
+            title=f'Média das notas por município e ano - {materia}',
+        )
 
         figura.update_xaxes(type='category')
         figura.update_layout(hovermode='x unified')
 
         return figura
-        
+
     @staticmethod
     def radar(medias_por_municipio: pd.DataFrame, ano: int):
         medias_por_materia = medias_por_municipio.melt(
@@ -83,8 +43,8 @@ class CriarGrafico:
         )
 
         if medias_por_materia.empty:
-                    figura = px.line_polar(title=f"Sem dados para o ano {ano}")
-                    return figura
+            figura = px.line_polar(title=f'Sem dados para o ano {ano}')
+            return figura
 
         figura = px.line_polar(
             medias_por_materia,
@@ -98,7 +58,7 @@ class CriarGrafico:
                 'Nota': 'Nota média',
                 'Matéria': 'Área de conhecimento',
                 'Município': 'Município',
-            }
+            },
         )
 
         menor_nota = medias_por_materia['Nota'].min()
@@ -114,7 +74,7 @@ class CriarGrafico:
                 range=[limite_inferior, limite_superior],
                 tickfont=dict(
                     color='black',
-                    size=12
+                    size=12,
                 ),
                 tickangle=45,
             )
@@ -122,7 +82,7 @@ class CriarGrafico:
 
         figura.update_layout(
             height=500,
-            autosize=True
+            autosize=True,
         )
 
         return figura
@@ -134,14 +94,14 @@ class CriarGrafico:
             'Ciências Humanas',
             'Linguagens e Códigos',
             'Matemática',
-            'Redação'
+            'Redação',
         ]
         colunas_necessarias = disciplinas_provas + ['Município da Prova']
 
         # 1. Carrega somente as colunas necessárias para o gráfico
         df = Dados.ler_ano(ano, columns=colunas_necessarias)
 
-        # 2. Filtra pelas cidades selecionadas
+        # 2. Filtra pelas cidades e notas objetivas válidas
         df = Dados.filtrar_alunos_por_notas_objetivas(
             Filtrar.filtrar_cidade(cidades, df)
         )
@@ -154,21 +114,17 @@ class CriarGrafico:
 
         # --- CASO ESPECIAL: Se for 'Geral', calcula a média geral de cada aluno ---
         if disciplina == 'Geral':
-            # Garante que todas as colunas sejam numéricas
             for col in disciplinas_provas:
                 df[col] = pd.to_numeric(df[col], errors='coerce')
-            
-            # Calcula a média do aluno nas 5 matérias (linha a linha)
+
             df['Geral'] = df[disciplinas_provas].mean(axis=1)
         else:
-            # Se for uma matéria individual, converte apenas ela
             df[disciplina] = pd.to_numeric(df[disciplina], errors='coerce')
 
         # 4. Remove linhas sem município ou sem nota na métrica escolhida
         df_filtrado = df.dropna(subset=['Município', disciplina]).copy()
         df_filtrado = df_filtrado[df_filtrado[disciplina].ne(0)]
 
-        # Se não houver dados após os filtros, retorna um gráfico limpo
         if df_filtrado.empty:
             figura = px.violin(
                 title=f"Sem dados para '{disciplina}' no ano {ano}"
@@ -181,7 +137,7 @@ class CriarGrafico:
             x='Município',
             y=disciplina,
             color='Município',
-            box=True,  # Mostra o boxplot interno
+            box=True,
             title=f'Distribuição das notas ({disciplina}) por município em {ano}',
             labels={
                 disciplina: 'Nota',
@@ -205,8 +161,76 @@ class CriarGrafico:
         figura.update_layout(
             height=500,
             autosize=True,
-            showlegend=False
+            showlegend=False,
         )
 
         return figura
-                
+
+    @staticmethod
+    def ranking(cidades: list, anos: list, materia: str = 'Geral'):
+        # Busca todos os municípios para calcular a posição real no ranking antes de filtrar
+        medias_gerais = Dados.media_materias_por_cidade_ano(
+            cidades=[], anos=anos
+        )
+
+        if medias_gerais.empty:
+            return px.line(title='Nenhum dado encontrado')
+
+        medias_validas = medias_gerais.dropna(subset=[materia]).copy()
+
+        if medias_validas.empty:
+            return px.line(title=f'Sem dados para ranking em {materia}')
+
+        # Calcula a posição em cada ano (maior nota = 1º lugar)
+        medias_validas['Posição'] = (
+            medias_validas.groupby('Ano')[materia]
+            .rank(ascending=False, method='min')
+            .astype(int)
+        )
+
+        # Aplica o filtro de municípios após calcular o ranking
+        if cidades:
+            medias_validas = medias_validas[
+                medias_validas['Município'].isin(cidades)
+            ]
+
+        if medias_validas.empty:
+            return px.line(
+                title='Nenhum dado encontrado para os municípios selecionados'
+            )
+
+        figura = px.line(
+            medias_validas,
+            x='Ano',
+            y='Posição',
+            color='Município',
+            line_group='Município',
+            markers=True,
+            custom_data=[materia],
+            labels={
+                'Ano': 'Ano',
+                'Posição': 'Posição no Ranking',
+                'Município': 'Município',
+            },
+            title=f'Ranking das notas por município e ano - {materia}',
+        )
+
+        figura.update_traces(
+            line=dict(width=3),
+            marker=dict(size=9),
+            hovertemplate='%{y}º lugar (Média: %{customdata[0]:.2f})<extra></extra>',
+        )
+
+        figura.update_xaxes(type='category')
+        figura.update_yaxes(
+            autorange='reversed',  # Mantém o 1º lugar no topo
+            dtick=1,               # Força apenas posições inteiras
+            ticksuffix='º',
+        )
+        figura.update_layout(
+            hovermode='x unified',
+            height=500,
+            autosize=True,
+        )
+
+        return figura

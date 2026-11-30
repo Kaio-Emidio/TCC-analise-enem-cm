@@ -8,12 +8,11 @@ from config import Config
 # ==============================================================================
 # 1. CONFIGURAÇÃO INICIAL E PREPARAÇÃO DOS DADOS
 # ==============================================================================
-
 st.set_page_config(
-    page_title='Análise Temporal Notas do ENEM', 
+    page_title='Análise Temporal Notas do ENEM',
     page_icon='info_2023_logo.png',
-    layout='wide'
-    )
+    layout='wide',
+)
 
 anos = list(range(2009, 2026))
 try:
@@ -46,20 +45,18 @@ criar_tabelas(recriar=bool(status_dados['anos_processados']))
 # ==============================================================================
 # 2. ESTILO (CSS) E CONSTANTES DO DASHBOARD
 # ==============================================================================
-
 def carregar_css(caminho):
     with open(caminho) as f:
         st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
-carregar_css('style.css')
 
-progress_bar = st.empty()
-status_text = st.empty()
+carregar_css('style.css')
 
 TELAS = {
     'temporal': 'Exibição temporal',
     'focalizada': 'Exibição focalizada',
     'distribuicao': 'Distribuição das notas',
+    'ranking': 'Ranking anual',
     'tendencia': 'Kendall e Sen',
 }
 
@@ -116,6 +113,16 @@ A largura do "violino" indica onde há **mais participantes** concentrados. A ca
 Formas mais alongadas indicam notas mais dispersas, ou seja, maior diferença entre os melhores e os piores resultados.
 """,
     ),
+    'ranking': (
+        'O que esta análise mostra',
+        """
+Mostra a **posição de cada município** ano a ano em relação aos demais, com base na nota média da disciplina selecionada.
+
+O **1º lugar** (maior média) aparece sempre no topo do gráfico. Linhas que sobem indicam ganho de posições; linhas que descem indicam queda no ranking.
+
+Mesmo ao filtrar poucos municípios, a posição exibida continua considerando a classificação completa entre todos os municípios analisados.
+""",
+    ),
     'tendencia': (
         'Como ler a tabela',
         """
@@ -148,7 +155,7 @@ if 'tela_ativa' not in st.session_state:
     st.session_state['tela_ativa'] = 'temporal'
 
 FILTROS_PADRAO = {
-    'filtro_intervalo_anos': (2024, 2025),
+    'filtro_intervalo_anos': (2009, 2025),
     'filtro_ano_foco': 2025,
     'filtro_cidades': [],
     'filtro_disciplina': 'Geral',
@@ -160,13 +167,6 @@ for chave, valor_padrao in FILTROS_PADRAO.items():
         st.session_state[chave_salva] = valor_padrao
     if chave not in st.session_state:
         st.session_state[chave] = st.session_state[chave_salva]
-
-if not st.session_state.get('_filtros_incluem_2025', False):
-    st.session_state['filtro_intervalo_anos'] = (2024, 2025)
-    st.session_state['filtro_intervalo_anos_salvo'] = (2024, 2025)
-    st.session_state['filtro_ano_foco'] = 2025
-    st.session_state['filtro_ano_foco_salvo'] = 2025
-    st.session_state['_filtros_incluem_2025'] = True
 
 
 def selecionar_tela(chave):
@@ -181,7 +181,7 @@ def abrir_filtros():
     tela = st.session_state['tela_ativa']
 
     with st.form(key='form_filtros_modal'):
-        if tela in ('temporal', 'tendencia'):
+        if tela in ('temporal', 'ranking', 'tendencia'):
             intervalo = st.slider(
                 label='Selecione o intervalo de anos desejados',
                 min_value=2009,
@@ -200,9 +200,10 @@ def abrir_filtros():
             label='Selecione os municípios que deseja visualizar',
             options=OPCOES_CIDADES,
             default=st.session_state['filtro_cidades_salvo'],
+            placeholder='Todos os municípios (ou selecione específicos)',
         )
 
-        if tela in ('temporal', 'distribuicao'):
+        if tela in ('temporal', 'ranking', 'distribuicao'):
             disciplina = st.selectbox(
                 label='Selecione a disciplina que deseja visualizar',
                 options=OPCOES_DISCIPLINAS,
@@ -218,12 +219,12 @@ def abrir_filtros():
         )
 
     if aplicou:
-        if tela in ('temporal', 'tendencia'):
+        if tela in ('temporal', 'ranking', 'tendencia'):
             st.session_state['filtro_intervalo_anos_salvo'] = intervalo
         if tela in ('focalizada', 'distribuicao'):
             st.session_state['filtro_ano_foco_salvo'] = ano_foco
         st.session_state['filtro_cidades_salvo'] = cidades
-        if tela in ('temporal', 'distribuicao'):
+        if tela in ('temporal', 'ranking', 'distribuicao'):
             st.session_state['filtro_disciplina_salvo'] = disciplina
         st.rerun()
 
@@ -256,7 +257,7 @@ def abrir_tutorial():
 # 5. CABEÇALHO E NAVEGAÇÃO
 # ==============================================================================
 with st.container(border=True, key='item_header'):
-    # Linha 1: Logo + Título | Botões lado a lado no topo direito
+    # Linha 1: Logo + Título
     col_logo, col_titulo = st.columns(
         [0.3, 3], vertical_alignment='center'
     )
@@ -277,10 +278,12 @@ with st.container(border=True, key='item_header'):
 
     st.markdown('---')
 
-    # 4 abas | espaço | Filtros | Tutorial
-    c1, c2, c3, c4, _, c_filtro, c_tut = st.columns([1.2, 1.2, 1.3, 1.1, 0.3, 0.8, 0.8])
+    # 5 abas | espaço | Filtros | Tutorial
+    c1, c2, c3, c4, c5, _, c_filtro, c_tut = st.columns(
+        [1.1, 1.0, 1.1, 1.2, 1.0, 0.2, 0.75, 0.75]
+    )
 
-    for coluna, (chave, rotulo) in zip([c1, c2, c3, c4], TELAS.items()):
+    for coluna, (chave, rotulo) in zip([c1, c2, c3, c4, c5], TELAS.items()):
         ativa = st.session_state['tela_ativa'] == chave
         coluna.button(
             rotulo,
@@ -420,6 +423,23 @@ def tela_distribuicao():
     with col_explicacao:
         painel_explicativo('distribuicao')
 
+def tela_ranking():
+    st.subheader('Ranking anual por município')
+    col_principal, col_explicacao = st.columns(PROPORCAO_COLUNAS, gap='large')
+
+    with col_principal:
+        with st.container(border=True, key='item_ranking'):
+            anos_selecionados = list(range(ano_inicio, ano_fim + 1))
+            grafico_ranking = CriarGrafico.ranking(
+                cidades=cidades_selecionadas,
+                anos=anos_selecionados,
+                materia=disciplina_selecionada,
+            )
+            aplicar_fundo_transparente(grafico_ranking)
+            st.plotly_chart(grafico_ranking, use_container_width=True)
+
+    with col_explicacao:
+        painel_explicativo('ranking')
 
 def tela_tendencia():
     st.subheader('Tendência das notas: Kendall e Sen')
@@ -429,49 +449,56 @@ def tela_tendencia():
     with col_principal:
         with st.container(border=True, key='item_tendencia', height=ALTURA_CARD):
             anos_selecionados = list(range(ano_inicio, ano_fim + 1))
-            medias = Dados.media_materias_por_cidade_ano(
-                cidades=cidades_selecionadas,
-                anos=anos_selecionados,
-            )
 
-            if medias.empty:
-                st.info('Nenhum dado encontrado para os filtros selecionados.')
-            else:
-                linhas = []
-                for municipio, grupo in medias.groupby('Município'):
-                    anos_do_municipio = grupo['Ano'].astype(int)
-                    for disciplina in DISCIPLINAS_TENDENCIA:
-                        notas = grupo[disciplina]
-                        tau, p_valor = Dados.kendall(anos_do_municipio, notas)
-                        linhas.append({
-                            'Município': municipio,
-                            'Disciplina': disciplina,
-                            'Kendall (τ)': tau,
-                            'p-valor': p_valor,
-                            'Inclinação de Sen (pts/ano)': Dados.inclinacao_sen(
-                                anos_do_municipio, notas
-                            ),
-                            'Ângulo de Sen (°)': Dados.angulo_sen(
-                                anos_do_municipio, notas
-                            ),
-                        })
-
-                st.dataframe(
-                    linhas,
-                    use_container_width=True,
-                    hide_index=True,
-                    height=ALTURA_CARD - 45,
-                    column_config={
-                        'Kendall (τ)': st.column_config.NumberColumn(format='%.3f'),
-                        'p-valor': st.column_config.NumberColumn(format='%.4f'),
-                        'Inclinação de Sen (pts/ano)': st.column_config.NumberColumn(
-                            format='%.2f'
-                        ),
-                        'Ângulo de Sen (°)': st.column_config.NumberColumn(
-                            format='%.2f'
-                        ),
-                    },
+            if len(anos_selecionados) < 3:
+                st.info(
+                    'Selecione um intervalo de pelo menos 3 anos nos filtros '
+                    'para calcular a tendência (Kendall e Sen).'
                 )
+            else:
+                medias = Dados.media_materias_por_cidade_ano(
+                    cidades=cidades_selecionadas,
+                    anos=anos_selecionados,
+                )
+
+                if medias.empty:
+                    st.info('Nenhum dado encontrado para os filtros selecionados.')
+                else:
+                    linhas = []
+                    for municipio, grupo in medias.groupby('Município'):
+                        anos_do_municipio = grupo['Ano'].astype(int)
+                        for disciplina in DISCIPLINAS_TENDENCIA:
+                            notas = grupo[disciplina]
+                            tau, p_valor = Dados.kendall(anos_do_municipio, notas)
+                            linhas.append({
+                                'Município': municipio,
+                                'Disciplina': disciplina,
+                                'Kendall (τ)': tau,
+                                'p-valor': p_valor,
+                                'Inclinação de Sen (pts/ano)': Dados.inclinacao_sen(
+                                    anos_do_municipio, notas
+                                ),
+                                'Ângulo de Sen (°)': Dados.angulo_sen(
+                                    anos_do_municipio, notas
+                                ),
+                            })
+
+                    st.dataframe(
+                        linhas,
+                        use_container_width=True,
+                        hide_index=True,
+                        height=ALTURA_CARD - 45,
+                        column_config={
+                            'Kendall (τ)': st.column_config.NumberColumn(format='%.3f'),
+                            'p-valor': st.column_config.NumberColumn(format='%.4f'),
+                            'Inclinação de Sen (pts/ano)': st.column_config.NumberColumn(
+                                format='%.2f'
+                            ),
+                            'Ângulo de Sen (°)': st.column_config.NumberColumn(
+                                format='%.2f'
+                            ),
+                        },
+                    )
 
     with col_explicacao:
         painel_explicativo('tendencia', altura=ALTURA_CARD)
@@ -480,8 +507,10 @@ def tela_tendencia():
 # ==============================================================================
 # 8. RENDERIZAÇÃO DA TELA ATIVA
 # ==============================================================================
+
 RENDERIZADORES = {
     'temporal': tela_temporal,
+    'ranking': tela_ranking,
     'focalizada': tela_focalizada,
     'distribuicao': tela_distribuicao,
     'tendencia': tela_tendencia,
