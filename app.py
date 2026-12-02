@@ -486,7 +486,7 @@ def tela_tendencia():
 
                     def destacar_p_valor(row):
                         if pd.notna(row['p-valor']) and row['p-valor'] > 0.05:
-                            return ['background-color: #fff1f2'] * len(row)
+                            return ['background-color: light-dark(#FAD2D2, #4A2528)'] * len(row)
                         return [''] * len(row)
 
                     df_estilizado = df_resultado.style.apply(destacar_p_valor, axis=1)
