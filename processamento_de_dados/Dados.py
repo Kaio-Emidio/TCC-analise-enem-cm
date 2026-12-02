@@ -378,14 +378,3 @@ class Dados:
 
         inclinacoes = (y[j] - y[i])[validos] / delta_x[validos]
         return float(np.median(inclinacoes))
-
-    @staticmethod
-    def angulo_sen(x, y):
-        """Ângulo, em graus, da reta de Sen (arco tangente da inclinação).
-
-        Positivo indica tendência de alta e negativo, de queda.
-        """
-        inclinacao = Dados.inclinacao_sen(x, y)
-        if math.isnan(inclinacao):
-            return float('nan')
-        return float(math.degrees(math.atan(inclinacao)))
