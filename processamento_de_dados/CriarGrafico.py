@@ -35,7 +35,23 @@ class CriarGrafico:
         return figura
 
     @staticmethod
-    def radar(medias_por_municipio: pd.DataFrame, ano: int):
+    def radar(
+        medias_por_municipio: pd.DataFrame,
+        ano: int,
+        materias: list | None = None,
+    ):
+        if materias is not None:
+            colunas_validas = [
+                m for m in materias if m in medias_por_municipio.columns
+            ]
+            if len(colunas_validas) < 3:
+                return px.line_polar(
+                    title='Selecione pelo menos 3 matérias para exibir o gráfico de radar'
+                )
+            medias_por_municipio = medias_por_municipio[
+                ['Município'] + colunas_validas
+            ]
+
         medias_por_materia = medias_por_municipio.melt(
             id_vars='Município',
             var_name='Matéria',

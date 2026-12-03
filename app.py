@@ -60,6 +60,14 @@ TELAS = {
     'perfil': 'Perfil do município',
 }
 
+AREAS_RADAR = [
+    'Ciências da Natureza',
+    'Ciências Humanas',
+    'Linguagens e Códigos',
+    'Matemática',
+    'Redação',
+]
+
 OPCOES_CIDADES = [
     'Ceará-Mirim',
     'Natal',
@@ -72,46 +80,29 @@ OPCOES_CIDADES = [
 
 # Textos exibidos no topo da aba "Perfil do município".
 TEXTOS_MUNICIPIOS = {
-    'Ceará-Mirim': '''Ceará-Mirim tem mostrado uma trajetória de queda no ranking anual das cidades analisadas. 
-    No início, o município estava na quarta posição, em disputa com Macaíba e Extremoz. Com o passar dos anos, 
-    seu desempenho foi se piorando em relação aos demais municípios, resultando na perda de posições até 
-    atingir o último lugar do ranking. Essa evolução ressalta uma mudança crescente entre os resultados 
-    de Ceará-Mirim e os das outras cidades da região metropolitana. Por isso, acompanhar sua evolução ao longo
-    das edições do ENEM é fundamental para entender como o rendimento dos estudantes do município varia no período analisado. 
-    Além de entender os valores de Kendall e Sen para entender se essas quedas tem valor estatistico ou não.''',
+    'Natal': """**Síntese do desempenho:** Município de **referência** da análise, ocupando o **1º lugar** em toda a série histórica do ranking anual.
 
-    'Natal': '''Natal é a cidade número 1 do ranking anual das cidades e por ser a capital do estado do 
-    Rio Grande do Norte e por isso é esperado os melhores resultados da região, e por causa ela foi 
-    escolhida como a cidade de referência para comparação com as demais cidades da região metropolitana. 
-    Natal é uma cidade com uma população diversificada e uma economia em crescimento, o que pode influenciar 
-    positivamente o desempenho dos estudantes no ENEM. Além disso, a cidade possui uma infraestrutura educacional 
-    relativamente bem desenvolvida, com várias escolas de qualidade e programas de apoio ao ensino, o que contribui para melhores resultados acadêmicos.''',
-    
-    'Parnamirim': '''Parnamirim é a segunda cidade do ranking anual das cidades e 
-    é uma cidade que tem mostrado um desempenho consistente no ENEM ao longo dos anos. 
-    Isso ocorre pois das cidades analisadas, Parnamirim é a cidade que mais se aproxima de Natal em termos de população e infraestrutura educacional,
-    além de ter uma economia em crescimento e ser próxima a Natal, o que pode proporcionar melhores oportunidades educacionais para os estudantes. 
-    ''',
+Por ser a capital do estado e concentrar a maior infraestrutura educacional, população diversificada e dinamismo econômico da Grande Natal, Natal mantém as maiores médias regionais. Nos indicadores de tendência, observa-se uma trajetória de crescimento sustentada principalmente pelo avanço em **Redação e Matemática**, enquanto **Ciências Humanas** apresenta variação mais moderada ao longo do período.""",
 
-    'Extremoz': '''Extremoz começou a análise ocupando a quinta posição do ranking anual. 
-    Contudo, com o decorrer dos anos, o município teve mudanças em sua classificação, chegando a 
-    disputar colocação com Ceará-Mirim e Macaíba. Essa rivalidade mostrou-se especialmente 
-    significativa na quarta posição, que registrou alternâncias entre esses municípios ao longo das edições do ENEM.
-    Nos anos mais próximos, a comparação passou a se concentrar sobretudo em Macaíba, enquanto Ceará-Mirim apresentou 
-    uma queda mais perceptivél.''',
+    'Parnamirim': """**Síntese do desempenho:** Consolida-se na **2ª colocação** do ranking anual ao longo de todo o período analisado, mantendo regularidade logo abaixo da capital.
 
-    'São Gonçalo do Amarante': '''São Gonçalo do Amarante é uma cidade que tem mostrado um nível de ascenção no ranking anual das cidades analisadas, 
-    saindo do último lugar e se consolidando no terceiro lugar ficando atrás apenas de Natal e Parnamirim. É perceptível que a cidade possa tem investido 
-    em infraestrutura escolar, o que lhe concendeu um lugar estável no grupo com melhores resultados junto de Natal e Parnamirim. Além disso, a proximidade 
-    com Natal pode proporcionar acesso a recursos educacionais adicionais, como cursos preparatórios e atividades extracurriculares, que podem influenciar positivamente 
-    os resultados acadêmicos ocupando a terceira posição no ranking anual das cidades analisadas.''',
+Entre os municípios vizinhos, Parnamirim é o que mais se aproxima de Natal em porte populacional, dinamismo econômico e estrutura escolar, o que se reflete em resultados consistentemente superiores aos demais municípios da região metropolitana. As métricas de Kendall e Sen apontam tendência **bem positiva e estável** especialmente em **Redação e Matemática**, garantindo pouca oscilação no ranking.""",
 
-    'Macaíba': '''Macaíba começou a análise ocupando a terceira posição do ranking anual. No entanto, ao longo das edições do ENEM,
-    o município teve uma trajetória marcada por oscilações, perdendo posições gradativamente e começando a disputar colocações com Extremoz 
-    e Ceará-Mirim. Em determinados anos, chegou a ficar na quinta e até na sexta posição, mostrando variações em seu desempenho relativo aos demais municípios.
-    Mesmo diante dessas quedas, Macaíba também registrou períodos de recuperação, nos quais logrou melhorar sua classificação. Entretanto, 
-    essas melhoras nem sempre se mantiveram nos anos subsequentes, levando o município a alternar entre momentos de ascensão e de declínio no ranking. 
-    Tais mudanças revelam uma trajetória menos estável quando comparada à de Natal e Parnamirim.''',
+    'São Gonçalo do Amarante': """**Síntese do desempenho:** Principal caso de **ascensão** no ranking anual, saindo das últimas posições no início da série para se consolidar em **3º lugar**, atrás apenas de Natal e Parnamirim.
+
+Esse avanço sugere melhorias na rede escolar local e maior integração com as oportunidades educacionais da capital. Estatisticamente, a trajetória ascendente é confirmada pelos valores positivos de **Kendall (τ)** e pela **inclinação de Sen**, impulsionados sobretudo pelo crescimento em **Ciências da Natureza e Linguagens e Códigos** — desempenho que eleva a média geral do município acima do ritmo observado nos concorrentes diretos.""",
+
+    'Extremoz': """**Síntese do desempenho:** Trajetória marcada por **oscilações (altos e baixos)**, iniciando a série em 5º lugar e alternando posições principalmente entre a **4ª e a 5ª colocação** em disputa direta com Macaíba e Ceará-Mirim.
+
+A análise por área do conhecimento revela ritmos desiguais: enquanto **Redação e Linguagens e Códigos** apresentam tendência de alta ao longo dos anos, **Ciências Humanas** demonstra maior instabilidade, o que explica as alternâncias frequentes de posição no ranking anual.""",
+
+    'Macaíba': """**Síntese do desempenho:** Iniciou a série histórica em **3º lugar**, mas apresentou perda gradual de posições e forte alternância ao longo das edições, passando a disputar as colocações intermediárias e inferiores (entre **4º e 6º lugar**) com Extremoz e Ceará-Mirim.
+
+Embora tenha registrado momentos pontuais de recuperação no ranking, esses avanços não se sustentaram nas edições seguintes. Nos testes de tendência, essa falta de regularidade se reflete em **Ciêncais Humanas**, evidenciando um comportamento menos estável quando comparado ao de Natal, Parnamirim e São Gonçalo do Amarante.""",
+
+    'Ceará-Mirim': """**Síntese do desempenho:** Apresenta **inconstância** ao longo da série histórica, marcada por altos e baixos semelhantes aos de Extremoz e por uma perda gradual de posições até ocupar a **6ª colocação** nos anos mais recentes.
+
+Ao observar os indicadores por disciplina, nota-se que **Linguagens e Códigos** conseguem acompanhar o movimento de crescimento das demais cidades, porém **Matemática** evoluem abaixo da média metropolitana, ampliando a distância entre Ceará-Mirim e o grupo das primeiras colocadas.""",
 }
 
 OPCOES_DISCIPLINAS = [
@@ -204,6 +195,7 @@ FILTROS_PADRAO = {
     'filtro_cidades': [],
     'filtro_disciplina': 'Geral',
     'filtro_cidade_perfil': OPCOES_CIDADES[0],
+    'filtro_materias_radar': AREAS_RADAR,
 }
 
 for chave, valor_padrao in FILTROS_PADRAO.items():
@@ -222,67 +214,87 @@ def selecionar_tela(chave):
 
 @st.dialog('Filtros da análise')
 def abrir_filtros():
-  tela = st.session_state['tela_ativa']
+    tela = st.session_state['tela_ativa']
 
-  with st.form(key='form_filtros_modal'):
-    if tela in ('temporal', 'ranking', 'tendencia'):
-      intervalo = st.slider(
-          label='Selecione o intervalo de anos desejados',
-          min_value=2009,
-          max_value=2025,
-          value=st.session_state['filtro_intervalo_anos_salvo'],
-      )
+    with st.form(key='form_filtros_modal'):
+        if tela in ('temporal', 'ranking', 'tendencia'):
+            intervalo = st.slider(
+                label='Selecione o intervalo de anos desejados',
+                min_value=2009,
+                max_value=2025,
+                value=st.session_state['filtro_intervalo_anos_salvo'],
+            )
 
-    if tela in ('radar', 'distribuicao', 'perfil'):
-      ano_foco = st.selectbox(
-          label='Selecione o ano de foco',
-          options=anos,
-          index=anos.index(st.session_state['filtro_ano_foco_salvo']),
-      )
+        if tela in ('radar', 'distribuicao', 'perfil'):
+            ano_foco = st.selectbox(
+                label='Selecione o ano de foco',
+                options=anos,
+                index=anos.index(st.session_state['filtro_ano_foco_salvo']),
+            )
 
-    if tela == 'perfil':
-      cidade_perfil_sel = st.selectbox(
-          label='Selecione o município',
-          options=OPCOES_CIDADES,
-          index=OPCOES_CIDADES.index(
-              st.session_state['filtro_cidade_perfil_salvo']
-          ),
-      )
-    else:
-      cidades = st.multiselect(
-          label='Selecione os municípios que deseja visualizar',
-          options=OPCOES_CIDADES,
-          default=st.session_state['filtro_cidades_salvo'],
-          placeholder='Todos os municípios (ou selecione específicos)',
-      )
+        if tela == 'perfil':
+            cidades_perfil = [c for c in OPCOES_CIDADES if c != 'Geral']
+            cidade_atual = st.session_state['filtro_cidade_perfil_salvo']
+            indice_atual = (
+                cidades_perfil.index(cidade_atual)
+                if cidade_atual in cidades_perfil
+                else 0
+            )
 
-    if tela in ('temporal', 'ranking', 'distribuicao'):
-      disciplina = st.selectbox(
-          label='Selecione a disciplina que deseja visualizar',
-          options=OPCOES_DISCIPLINAS,
-          index=OPCOES_DISCIPLINAS.index(
-              st.session_state['filtro_disciplina_salvo']
-          ),
-      )
+            cidade_perfil_sel = st.selectbox(
+                label='Selecione o município',
+                options=cidades_perfil,
+                index=indice_atual,
+            )
+        else:
+            cidades = st.multiselect(
+                label='Selecione os municípios que deseja visualizar',
+                options=OPCOES_CIDADES,
+                default=st.session_state['filtro_cidades_salvo'],
+                placeholder='Todos os municípios (ou selecione específicos)',
+            )
 
-    aplicou = st.form_submit_button(
-        label='Aplicar Filtros',
-        type='primary',
-        use_container_width=True,
-    )
+        if tela == 'radar':
+            materias_radar = st.multiselect(
+                label='Selecione as matérias do radar (mínimo 3)',
+                options=AREAS_RADAR,
+                default=st.session_state['filtro_materias_radar_salvo'],
+                placeholder='Selecione pelo menos 3 matérias',
+            )
 
-  if aplicou:
-    if tela in ('temporal', 'ranking', 'tendencia'):
-      st.session_state['filtro_intervalo_anos_salvo'] = intervalo
-    if tela in ('radar', 'distribuicao', 'perfil'):
-      st.session_state['filtro_ano_foco_salvo'] = ano_foco
-    if tela == 'perfil':
-      st.session_state['filtro_cidade_perfil_salvo'] = cidade_perfil_sel
-    else:
-      st.session_state['filtro_cidades_salvo'] = cidades
-    if tela in ('temporal', 'ranking', 'distribuicao'):
-      st.session_state['filtro_disciplina_salvo'] = disciplina
-    st.rerun()
+        if tela in ('temporal', 'ranking', 'distribuicao'):
+            disciplina = st.selectbox(
+                label='Selecione a disciplina que deseja visualizar',
+                options=OPCOES_DISCIPLINAS,
+                index=OPCOES_DISCIPLINAS.index(
+                    st.session_state['filtro_disciplina_salvo']
+                ),
+            )
+
+        aplicou = st.form_submit_button(
+            label='Aplicar Filtros',
+            type='primary',
+            use_container_width=True,
+        )
+
+    if aplicou:
+        if tela == 'radar' and len(materias_radar) < 3:
+            st.error('Selecione pelo menos 3 matérias para formar o gráfico de radar.')
+            return
+
+        if tela in ('temporal', 'ranking', 'tendencia'):
+            st.session_state['filtro_intervalo_anos_salvo'] = intervalo
+        if tela in ('radar', 'distribuicao', 'perfil'):
+            st.session_state['filtro_ano_foco_salvo'] = ano_foco
+        if tela == 'perfil':
+            st.session_state['filtro_cidade_perfil_salvo'] = cidade_perfil_sel
+        else:
+            st.session_state['filtro_cidades_salvo'] = cidades
+        if tela == 'radar':
+            st.session_state['filtro_materias_radar_salvo'] = materias_radar
+        if tela in ('temporal', 'ranking', 'distribuicao'):
+            st.session_state['filtro_disciplina_salvo'] = disciplina
+        st.rerun()
 
 @st.dialog('Tutorial Dashboard ENEM', width='large')
 def abrir_tutorial():
@@ -372,6 +384,7 @@ def aplicar_fundo_transparente(fig):
 ano_inicio, ano_fim = st.session_state['filtro_intervalo_anos_salvo']
 ano_de_foco = st.session_state['filtro_ano_foco_salvo']
 cidades_selecionadas = st.session_state['filtro_cidades_salvo']
+materias_radar_selecionadas = st.session_state['filtro_materias_radar_salvo']
 disciplina_selecionada = st.session_state['filtro_disciplina_salvo']
 cidade_perfil = st.session_state['filtro_cidade_perfil_salvo']
 
@@ -441,6 +454,7 @@ def tela_radar():
                 grafico_radar = CriarGrafico.radar(
                     medias_por_municipio=medias_municipais,
                     ano=ano_de_foco,
+                    materias=materias_radar_selecionadas,
                 )
                 grafico_radar.update_layout(
                     margin=dict(l=40, r=40, t=40, b=40),
@@ -553,29 +567,7 @@ def tela_tendencia():
         painel_explicativo('tendencia', altura=ALTURA_CARD)
 
 def tela_perfil():
-    st.subheader(f'{cidade_perfil} — {ano_de_foco}')
-
-    texto_cidade = TEXTOS_MUNICIPIOS.get(cidade_perfil)
-    if texto_cidade:
-        with st.container(border=True):
-            st.markdown(texto_cidade)
-
-    ALTURA_CARD_PERFIL = 300
-    materias_ordem = [
-        'Geral',
-        'Ciências da Natureza',
-        'Ciências Humanas',
-        'Linguagens e Códigos',
-        'Matemática',
-        'Redação',
-    ]
-    colunas_areas = [
-        'Ciências da Natureza',
-        'Ciências Humanas',
-        'Linguagens e Códigos',
-        'Matemática',
-        'Redação',
-    ]
+    st.subheader(f'Perfil do Município: {cidade_perfil} ({ano_de_foco})')
 
     anos_serie = list(range(ano_inicio, ano_fim + 1))
     medias_serie = Dados.media_materias_por_cidade_ano(
@@ -587,63 +579,82 @@ def tela_perfil():
         ano=ano_de_foco,
     )
 
+    colunas_areas = [
+        'Ciências da Natureza',
+        'Ciências Humanas',
+        'Linguagens e Códigos',
+        'Matemática',
+        'Redação',
+    ]
+    materias_ordem = ['Geral'] + colunas_areas
+
     if not medias_ano_foco.empty:
         areas_presentes = [c for c in colunas_areas if c in medias_ano_foco.columns]
         if areas_presentes:
             medias_ano_foco = medias_ano_foco.copy()
             medias_ano_foco['Geral'] = medias_ano_foco[areas_presentes].mean(axis=1)
 
-    for inicio_linha in (0, 3):
-        cols = st.columns(3, gap='medium')
-        for col, materia in zip(cols, materias_ordem[inicio_linha : inicio_linha + 3]):
-            with col:
-                with st.container(
-                    border=True,
-                    key=f'item_perfil_{materia}',
-                    height=ALTURA_CARD_PERFIL,
-                ):
-                    st.markdown(f'**{materia}**')
+    # --- BLOCO SUPERIOR: Relatório analítico à esquerda | Gráfico do município à direita ---
+    col_relatorio, col_grafico = st.columns([1.15, 1], gap='large')
 
-                    media_valor = 'N/A'
-                    if not medias_ano_foco.empty and materia in medias_ano_foco.columns:
-                        serie_m = medias_ano_foco[materia].dropna()
-                        if not serie_m.empty:
-                            media_valor = f'{serie_m.iloc[0]:.2f}'
-                    elif not medias_serie.empty and materia in medias_serie.columns:
-                        linha_ano = medias_serie[
-                            (medias_serie['Município'] == cidade_perfil)
-                            & (medias_serie['Ano'].astype(str) == str(ano_de_foco))
-                        ]
-                        if not linha_ano.empty and pd.notna(linha_ano[materia].iloc[0]):
-                            media_valor = f'{linha_ano[materia].iloc[0]:.2f}'
+    with col_relatorio:
+        with st.container(border=True, key='item_perfil_texto', height=374):
+            st.markdown(f'### Relatório Analítico — {cidade_perfil}')
+            texto_cidade = TEXTOS_MUNICIPIOS.get(
+                cidade_perfil,
+                'Selecione um município nos filtros para visualizar o relatório.',
+            )
+            st.markdown(texto_cidade)
 
-                    tau_txt = 'N/A'
-                    p_txt = 'N/A'
-                    sen_txt = 'N/A'
+    with col_grafico:
+        with st.container(border=True, key='item_perfil_grafico'):
+            grafico_cidade = CriarGrafico.linha(
+                cidades=[cidade_perfil],
+                anos=anos_serie,
+                materia='Geral',
+            )
+            grafico_cidade.update_layout(
+                height=340,
+                showlegend=False,
+                title=f'Evolução da Média Geral — {cidade_perfil} ({ano_inicio}–{ano_fim})',
+            )
+            aplicar_fundo_transparente(grafico_cidade)
+            st.plotly_chart(grafico_cidade, use_container_width=True)
 
-                    if not medias_serie.empty:
-                        grupo_cid = medias_serie[medias_serie['Município'] == cidade_perfil]
-                        if len(grupo_cid) >= 3 and materia in grupo_cid.columns:
-                            anos_x = grupo_cid['Ano'].astype(int)
-                            notas_y = grupo_cid[materia]
-                            tau, p_val = Dados.kendall(anos_x, notas_y)
-                            sen = Dados.inclinacao_sen(anos_x, notas_y)
+    # --- BLOCO INFERIOR: Cartões compactos de indicadores por área ---
+    st.markdown(f'#### Indicadores por Área ({ano_inicio}–{ano_fim} | Foco em {ano_de_foco})')
+    cols = st.columns(6, gap='small')
 
-                            tau_txt = f'{tau:.3f}' if pd.notna(tau) else 'N/A'
-                            p_txt = f'{p_val:.4f}' if pd.notna(p_val) else 'N/A'
-                            sen_txt = f'{sen:.2f}' if pd.notna(sen) else 'N/A'
+    for col, materia in zip(cols, materias_ordem):
+        with col:
+            with st.container(border=True, key=f'item_perfil_{materia}'):
+                st.markdown(f'**{materia}**')
 
-                    m1_esq, m1_dir = st.columns(2, gap='small')
-                    with m1_esq:
-                        st.metric(label='Kendall (τ)', value=tau_txt)
-                    with m1_dir:
-                        st.metric(label='p-valor', value=p_txt)
+                media_valor = 'N/A'
+                if not medias_ano_foco.empty and materia in medias_ano_foco.columns:
+                    serie_m = medias_ano_foco[materia].dropna()
+                    if not serie_m.empty:
+                        media_valor = f'{serie_m.iloc[0]:.2f}'
 
-                    m2_esq, m2_dir = st.columns(2, gap='small')
-                    with m2_esq:
-                        st.metric(label='Inclinação de Sen', value=sen_txt)
-                    with m2_dir:
-                        st.metric(label=f'Média ({ano_de_foco})', value=media_valor)
+                tau_txt, p_txt, sen_txt = 'N/A', 'N/A', 'N/A'
+                if not medias_serie.empty:
+                    grupo_cid = medias_serie[medias_serie['Município'] == cidade_perfil]
+                    if len(grupo_cid) >= 3 and materia in grupo_cid.columns:
+                        anos_x = grupo_cid['Ano'].astype(int)
+                        notas_y = grupo_cid[materia]
+                        tau, p_val = Dados.kendall(anos_x, notas_y)
+                        sen = Dados.inclinacao_sen(anos_x, notas_y)
+
+                        tau_txt = f'{tau:.2f}' if pd.notna(tau) else 'N/A'
+                        p_txt = f'{p_val:.3f}' if pd.notna(p_val) else 'N/A'
+                        sen_txt = f'{sen:+.2f}' if pd.notna(sen) else 'N/A'
+
+                st.metric(label=f'Média {ano_de_foco}', value=media_valor)
+                st.caption(
+                    f'**Kendall (τ):** {tau_txt}  \n'
+                    f'**Sen:** {sen_txt} pts/ano  \n'
+                    f'**p-valor:** {p_txt}'
+                )
 
 # ==============================================================================
 # 8. RENDERIZAÇÃO DA TELA ATIVA
