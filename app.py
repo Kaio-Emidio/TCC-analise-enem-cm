@@ -78,7 +78,7 @@ TEXTOS_MUNICIPIOS = {
     atingir o último lugar do ranking. Essa evolução ressalta uma mudança crescente entre os resultados 
     de Ceará-Mirim e os das outras cidades da região metropolitana. Por isso, acompanhar sua evolução ao longo
     das edições do ENEM é fundamental para entender como o rendimento dos estudantes do município varia no período analisado. 
-    Além de entender os valores de Kendall e Sen para entender se essas quedas tem valor estatistico ou não''',
+    Além de entender os valores de Kendall e Sen para entender se essas quedas tem valor estatistico ou não.''',
 
     'Natal': '''Natal é a cidade número 1 do ranking anual das cidades e por ser a capital do estado do 
     Rio Grande do Norte e por isso é esperado os melhores resultados da região, e por causa ela foi 
