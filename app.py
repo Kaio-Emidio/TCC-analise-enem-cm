@@ -70,6 +70,38 @@ OPCOES_CIDADES = [
     'Geral',
 ]
 
+# Textos exibidos no topo da aba "Perfil do município".
+TEXTOS_MUNICIPIOS = {
+    'Ceará-Mirim': '''Ceará-Mirim faz parte do grupo de cidades, junto com Macaíba e Extremoz, que disputa o quarto lugar no rankin.
+    Inicialmente ficando nessa posição, mas com o passar do tempo foi caindo até chegar em último lugar.''',
+
+    'Natal': '''Natal é a cidade número 1 do ranking anual das cidades e por ser a capital do estado do 
+    Rio Grande do Norte e por isso é esperado os melhores resultados da região, e por causa ela foi 
+    escolhida como a cidade de referência para comparação com as demais cidades da região metropolitana. 
+    Natal é uma cidade com uma população diversificada e uma economia em crescimento, o que pode influenciar 
+    positivamente o desempenho dos estudantes no ENEM. Além disso, a cidade possui uma infraestrutura educacional 
+    relativamente bem desenvolvida, com várias escolas de qualidade e programas de apoio ao ensino, o que contribui para melhores resultados acadêmicos.''',
+    
+    'Parnamirim': '''Parnamirim é a segunda cidade do ranking anual das cidades e 
+    é uma cidade que tem mostrado um desempenho consistente no ENEM ao longo dos anos. 
+    Isso ocorre pois das cidades analisadas, Parnamirim é a cidade que mais se aproxima de Natal em termos de população e infraestrutura educacional,
+    além de ter uma economia em crescimento e ser próxima a Natal, o que pode proporcionar melhores oportunidades educacionais para os estudantes. 
+    ''',
+
+    'Extremoz': '''Inciando em quinto lugar, porém com o decorrer dos anos passou a disputar com Ceará-Mirim e Macaíba pelo 
+    quarto lugar e nos últimos anos disputando apenas com Macaíba, visto que Ceará-Mirim só tem decaido, e essa sendo uma 
+    disputa bem acirrada''',
+
+    'São Gonçalo do Amarante': '''São Gonçalo do Amarante é uma cidade que tem mostrado um nível de ascenção no ranking anual das cidades analisadas, 
+    saindo do último lugar e se consolidando no terceiro lugar ficando atrás apenas de Natal e Parnamirim. É perceptível que a cidade possa tem investido 
+    em infraestrutura escolar, o que lhe concendeu um lugar estável no grupo com melhores resultados junto de Natal e Parnamirim. Além disso, a proximidade 
+    com Natal pode proporcionar acesso a recursos educacionais adicionais, como cursos preparatórios e atividades extracurriculares, que podem influenciar positivamente 
+    os resultados acadêmicos ocupando a terceira posição no ranking anual das cidades analisadas.''',
+
+    'Macaíba': '''Terceiro lugar do ranking anual nos primeiros anos de análise que acabou caindo pra quarta posição
+    e por alguns anos sendo o quinto ou sexto lugar tendo uma leve acensão e decaindo logo depois. ''',
+}
+
 OPCOES_DISCIPLINAS = [
     'Geral',
     'Ciências da Natureza',
@@ -237,7 +269,7 @@ def abrir_filtros():
     else:
       st.session_state['filtro_cidades_salvo'] = cidades
     if tela in ('temporal', 'ranking', 'distribuicao'):
-      st.session_config['filtro_disciplina_salvo'] = disciplina
+      st.session_state['filtro_disciplina_salvo'] = disciplina
     st.rerun()
 
 @st.dialog('Tutorial Dashboard ENEM', width='large')
@@ -510,6 +542,11 @@ def tela_tendencia():
 
 def tela_perfil():
     st.subheader(f'{cidade_perfil} — {ano_de_foco}')
+
+    texto_cidade = TEXTOS_MUNICIPIOS.get(cidade_perfil)
+    if texto_cidade:
+        with st.container(border=True):
+            st.markdown(texto_cidade)
 
     ALTURA_CARD_PERFIL = 300
     materias_ordem = [
