@@ -645,9 +645,9 @@ def tela_perfil():
                         tau, p_val = Dados.kendall(anos_x, notas_y)
                         sen = Dados.inclinacao_sen(anos_x, notas_y)
 
-                        tau_txt = f'{tau:.2f}' if pd.notna(tau) else 'N/A'
-                        p_txt = f'{p_val:.3f}' if pd.notna(p_val) else 'N/A'
-                        sen_txt = f'{sen:+.2f}' if pd.notna(sen) else 'N/A'
+                        tau_txt = f'{tau}' if pd.notna(tau) else 'N/A'
+                        p_txt = f'{p_val}' if pd.notna(p_val) else 'N/A'
+                        sen_txt = f'{sen}' if pd.notna(sen) else 'N/A'
 
                 st.metric(label=f'Média {ano_de_foco}', value=media_valor)
                 st.caption(
