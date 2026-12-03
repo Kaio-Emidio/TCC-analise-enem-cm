@@ -72,8 +72,13 @@ OPCOES_CIDADES = [
 
 # Textos exibidos no topo da aba "Perfil do município".
 TEXTOS_MUNICIPIOS = {
-    'Ceará-Mirim': '''Ceará-Mirim faz parte do grupo de cidades, junto com Macaíba e Extremoz, que disputa o quarto lugar no rankin.
-    Inicialmente ficando nessa posição, mas com o passar do tempo foi caindo até chegar em último lugar.''',
+    'Ceará-Mirim': '''Ceará-Mirim tem mostrado uma trajetória de queda no ranking anual das cidades analisadas. 
+    No início, o município estava na quarta posição, em disputa com Macaíba e Extremoz. Com o passar dos anos, 
+    seu desempenho foi se piorando em relação aos demais municípios, resultando na perda de posições até 
+    atingir o último lugar do ranking. Essa evolução ressalta uma mudança crescente entre os resultados 
+    de Ceará-Mirim e os das outras cidades da região metropolitana. Por isso, acompanhar sua evolução ao longo
+    das edições do ENEM é fundamental para entender como o rendimento dos estudantes do município varia no período analisado. 
+    Além de entender os valores de Kendall e Sen para entender se essas quedas tem valor estatistico ou não''',
 
     'Natal': '''Natal é a cidade número 1 do ranking anual das cidades e por ser a capital do estado do 
     Rio Grande do Norte e por isso é esperado os melhores resultados da região, e por causa ela foi 
@@ -88,9 +93,12 @@ TEXTOS_MUNICIPIOS = {
     além de ter uma economia em crescimento e ser próxima a Natal, o que pode proporcionar melhores oportunidades educacionais para os estudantes. 
     ''',
 
-    'Extremoz': '''Inciando em quinto lugar, porém com o decorrer dos anos passou a disputar com Ceará-Mirim e Macaíba pelo 
-    quarto lugar e nos últimos anos disputando apenas com Macaíba, visto que Ceará-Mirim só tem decaido, e essa sendo uma 
-    disputa bem acirrada''',
+    'Extremoz': '''Extremoz começou a análise ocupando a quinta posição do ranking anual. 
+    Contudo, com o decorrer dos anos, o município teve mudanças em sua classificação, chegando a 
+    disputar colocação com Ceará-Mirim e Macaíba. Essa rivalidade mostrou-se especialmente 
+    significativa na quarta posição, que registrou alternâncias entre esses municípios ao longo das edições do ENEM.
+    Nos anos mais próximos, a comparação passou a se concentrar sobretudo em Macaíba, enquanto Ceará-Mirim apresentou 
+    uma queda mais perceptivél.''',
 
     'São Gonçalo do Amarante': '''São Gonçalo do Amarante é uma cidade que tem mostrado um nível de ascenção no ranking anual das cidades analisadas, 
     saindo do último lugar e se consolidando no terceiro lugar ficando atrás apenas de Natal e Parnamirim. É perceptível que a cidade possa tem investido 
@@ -98,8 +106,12 @@ TEXTOS_MUNICIPIOS = {
     com Natal pode proporcionar acesso a recursos educacionais adicionais, como cursos preparatórios e atividades extracurriculares, que podem influenciar positivamente 
     os resultados acadêmicos ocupando a terceira posição no ranking anual das cidades analisadas.''',
 
-    'Macaíba': '''Terceiro lugar do ranking anual nos primeiros anos de análise que acabou caindo pra quarta posição
-    e por alguns anos sendo o quinto ou sexto lugar tendo uma leve acensão e decaindo logo depois. ''',
+    'Macaíba': '''Macaíba começou a análise ocupando a terceira posição do ranking anual. No entanto, ao longo das edições do ENEM,
+    o município teve uma trajetória marcada por oscilações, perdendo posições gradativamente e começando a disputar colocações com Extremoz 
+    e Ceará-Mirim. Em determinados anos, chegou a ficar na quinta e até na sexta posição, mostrando variações em seu desempenho relativo aos demais municípios.
+    Mesmo diante dessas quedas, Macaíba também registrou períodos de recuperação, nos quais logrou melhorar sua classificação. Entretanto, 
+    essas melhoras nem sempre se mantiveram nos anos subsequentes, levando o município a alternar entre momentos de ascensão e de declínio no ranking. 
+    Tais mudanças revelam uma trajetória menos estável quando comparada à de Natal e Parnamirim.''',
 }
 
 OPCOES_DISCIPLINAS = [
