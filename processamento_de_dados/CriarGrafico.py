@@ -1,12 +1,17 @@
 from processamento_de_dados.Dados import Dados
 from processamento_de_dados.Filtrar import Filtrar
 import plotly.express as px
+import plotly.graph_objects as go
 import pandas as pd
-
 
 class CriarGrafico:
     @staticmethod
-    def linha(cidades: list, anos: list, materia: str = 'Geral'):
+    def linha(
+        cidades: list,
+        anos: list,
+        materia: str = 'Geral',
+        incluir_media_cidades: bool = True,
+    ):
         medias_gerais = Dados.media_materias_por_cidade_ano(
             cidades=cidades, anos=anos
         )
@@ -28,6 +33,37 @@ class CriarGrafico:
             },
             title=f'Média das notas por município e ano - {materia}',
         )
+
+        if incluir_media_cidades:
+            todas_cidades = Dados.media_materias_por_cidade_ano(
+                cidades=[], anos=anos
+            )
+            todas_cidades = todas_cidades[
+                todas_cidades['Município'] != 'Geral'
+            ]
+
+            if not todas_cidades.empty and materia in todas_cidades.columns:
+                media_todas = (
+                    todas_cidades.groupby('Ano', as_index=False)[materia]
+                    .mean()
+                    .round(2)
+                )
+
+                figura.add_trace(
+                    go.Scatter(
+                        x=media_todas['Ano'],
+                        y=media_todas[materia],
+                        mode='lines+markers',
+                        name='Média das cidades',
+                        line=dict(
+                            dash='dash',
+                            width=2.5,
+                            color='#8C96A5',
+                        ),
+                        marker=dict(size=6, symbol='diamond'),
+                        hovertemplate='%{y:.2f}',
+                    )
+                )
 
         figura.update_xaxes(type='category')
         figura.update_layout(hovermode='x unified')

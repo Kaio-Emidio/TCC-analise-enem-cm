@@ -80,59 +80,41 @@ OPCOES_CIDADES = [
 
 # Textos exibidos no topo da aba "Perfil do município".
 TEXTOS_MUNICIPIOS = {
-    'Natal': """**Síntese do desempenho:** Município de **referência** da análise, ocupando o **1º lugar** em toda a série histórica do ranking anual.
-    Por ser a capital do estado e concentrar a maior infraestrutura educacional, população diversificada e dinamismo econômico da Grande Natal, Natal 
-    mantém as maiores médias regionais. Nos indicadores de tendência, observa-se uma trajetória de crescimento sustentada principalmente pelo avanço 
-    em **Redação e Matemática**, enquanto **Ciências Humanas** apresenta variação mais moderada ao longo do período.
-    Os indicadores estatísticos reforçam a posição de destaque do município. Em Redação, Natal apresenta os melhores resultados da região, com Kendall 
-    (τ = 0,559) e inclinação de Sen de 8,88 pontos por ano, demonstrando uma tendência de crescimento consistente e acelerada. 
-    Em Matemática, também registra a maior inclinação de Sen, com 3,94 pontos anuais, além do segundo maior Kendall (τ = 0,559). 
-    Já em Ciências da Natureza e Linguagens e Códigos, apresenta resultados intermediários, com inclinações de 2,78 e 2,66 pontos por ano, respectivamente. 
-    No resultado geral, alcança a maior inclinação de Sen entre os municípios (4,33), evidenciando um crescimento médio superior ao dos concorrentes.
-    """,
+    'Natal': """**Síntese do desempenho:** Município de **referência** da análise, ocupando o **1º lugar** em toda a série histórica do ranking anual (2009–2025).
 
-    'Parnamirim': """**Síntese do desempenho:** Consolida-se na **2ª colocação** do ranking anual ao longo de todo o período analisado, mantendo regularidade logo abaixo da capital.
-    Entre os municípios vizinhos, Parnamirim é o que mais se aproxima de Natal em porte populacional, dinamismo econômico e estrutura escolar, o que se reflete em resultados 
-    consistentemente superiores aos demais municípios da região metropolitana. As métricas de Kendall e Sen apontam tendência **bem positiva e estável** especialmente em 
-    **Redação e Matemática**, garantindo pouca oscilação no ranking.
-    Na análise estatística, Parnamirim apresenta resultados bastante competitivos. Em Matemática, possui o maior Kendall da região (τ = 0,603), acompanhado de uma inclinação
-    de Sen de 3,59 pontos por ano, indicando uma tendência consistente de crescimento. Em Ciências da Natureza, também ocupa a segunda posição nas duas métricas, 
-    com Kendall de 0,618 e crescimento de 2,58 pontos anuais. Em Linguagens e Códigos, apresenta Kendall de 0,647, empatado com Extremoz, e crescimento de 2,81 pontos por ano. 
-    Em Redação, mantém a segunda maior tendência pelo Kendall (τ = 0,529), embora sua inclinação de Sen (8,09) fique abaixo de outros municípios. 
-    No resultado geral, apresenta Kendall de 0,706, empatado com Natal, e a terceira maior inclinação de Sen (3,98), confirmando sua regularidade regional.
-    """,
+Por ser a capital do estado e concentrar a maior infraestrutura educacional, população diversificada e dinamismo econômico da Grande Natal, mantém as maiores médias regionais. Nos indicadores de tendência, observa-se uma trajetória de crescimento sustentada principalmente pelo avanço em **Redação** e **Matemática**, enquanto **Ciências Humanas** apresenta variação mais moderada.
 
-    'São Gonçalo do Amarante': """**Síntese do desempenho:** Principal caso de **ascensão** no ranking anual, saindo das últimas posições no início da série para se consolidar em **3º lugar**, atrás apenas de Natal e Parnamirim.
-    Esse avanço sugere melhorias na rede escolar local e maior integração com as oportunidades educacionais da capital. Estatisticamente, a trajetória ascendente é confirmada pelos valores positivos de **Kendall (τ)** e pela 
-    **inclinação de Sen**, impulsionados sobretudo pelo crescimento em **Ciências da Natureza e Linguagens e Códigos** — desempenho que eleva a média geral do município acima do ritmo observado nos concorrentes diretos. 
-    Os resultados de Kendall e Sen confirmam o destaque do município nas tendências de crescimento. Em Ciências da Natureza, apresenta o maior Kendall da região (τ = 0,721) e a maior inclinação de Sen, com 2,79 pontos por ano.
-    O mesmo acontece em Linguagens e Códigos, com Kendall de 0,676 e crescimento de 3,29 pontos anuais, liderando ambas as métricas. Em Redação, alcança a segunda maior inclinação de Sen (8,68), ficando atrás apenas de Natal,
-    apesar de apresentar um Kendall de 0,471. Em Matemática, seus resultados são intermediários, com Kendall de 0,515 e crescimento de 3,50 pontos por ano. No resultado geral, apresenta o maior Kendall (τ = 0,721) e a 
-    segunda maior inclinação de Sen (4,21), demonstrando uma das trajetórias de crescimento mais consistentes da região.
-    """,
+Os indicadores estatísticos reforçam essa liderança: em **Redação**, Natal apresenta os melhores resultados da região, com Kendall (τ = 0,559) e inclinação de Sen de **8,88 pontos/ano**, demonstrando crescimento consistente e acelerado. Em **Matemática**, registra a maior inclinação de Sen (**3,94 pontos/ano**) e o segundo maior Kendall (τ = 0,559). Já em **Ciências da Natureza** e **Linguagens e Códigos**, apresenta resultados intermediários, com inclinações de **2,78** e **2,66 pontos/ano**, respectivamente. No resultado **Geral**, alcança a maior inclinação de Sen entre os municípios (**4,33 pontos/ano**), evidenciando um ritmo de evolução superior ao dos concorrentes.""",
 
-    'Extremoz': """**Síntese do desempenho:** Trajetória marcada por **oscilações (altos e baixos)**, iniciando a série em 5º lugar e alternando posições principalmente entre a **4ª e a 5ª colocação** em disputa direta com Macaíba e Ceará-Mirim.
-    A análise por área do conhecimento revela ritmos desiguais: enquanto **Redação e Linguagens e Códigos** apresentam tendência de alta ao longo dos anos, **Ciências Humanas** demonstra maior instabilidade, o que explica as alternâncias 
-    frequentes de posição no ranking anual. Apesar das oscilações observadas no ranking, os indicadores estatísticos apontam tendências positivas em todas as áreas analisadas. Seu melhor desempenho relativo aparece em Linguagens e Códigos, 
-    na qual apresenta Kendall de 0,647, empatado com Parnamirim, e a segunda maior inclinação de Sen, com 2,91 pontos por ano. Em Redação, apesar de possuir um Kendall de 0,441, apresenta crescimento de 8,48 pontos anuais, alcançando a 
-    terceira maior inclinação da região. Em Ciências da Natureza e Matemática, os resultados são mais modestos, com inclinações de 2,25 e 2,38 pontos por ano, respectivamente. No resultado geral, registra Kendall de 0,676 e crescimento 
-    de 3,53 pontos anuais, mantendo-se em uma posição intermediária quando comparado aos demais municípios.
-    """,
+    'Parnamirim': """**Síntese do desempenho:** Consolida-se na **2ª colocação** do ranking anual ao longo de todo o período analisado (2009–2025), mantendo regularidade logo abaixo da capital.
 
-    'Macaíba': """**Síntese do desempenho:** Iniciou a série histórica em **3º lugar**, mas apresentou perda gradual de posições e forte alternância ao longo das edições, passando a disputar as colocações intermediárias e inferiores (entre **4º e 6º lugar**) com Extremoz e Ceará-Mirim.
-    Embora tenha registrado momentos pontuais de recuperação no ranking, esses avanços não se sustentaram nas edições seguintes. Nos testes de tendência, essa falta de regularidade se reflete em **Ciêncais Humanas**, evidenciando um comportamento menos estável quando comparado ao de Natal,
-    Parnamirim e São Gonçalo do Amarante. Os indicadores estatísticos demonstram que Macaíba apresenta as tendências de crescimento menos expressivas da região na maior parte das áreas. Em Ciências da Natureza, registra Kendall de 0,456 e inclinação de Sen de 1,92 pontos por ano, ocupando 
-    as últimas posições nas duas métricas. Em Linguagens e Códigos, apresenta o segundo menor Kendall (τ = 0,485) e a menor inclinação de Sen, com 2,02 pontos anuais. Em Matemática, também possui o menor crescimento estimado, de apenas 2,03 pontos por ano, empatando com Ceará-Mirim no 
-    Kendall (τ = 0,397). Redação representa seu resultado relativamente mais favorável, com Kendall de 0,456, ocupando a quarta posição, embora apresente a menor inclinação de Sen (7,77). No resultado geral, registra os menores valores da região, com Kendall de 0,632 e crescimento de 2,81 
-    pontos anuais, reforçando sua dificuldade em acompanhar o ritmo de evolução dos demais municípios.
-    """,
+Entre os municípios vizinhos, Parnamirim é o que mais se aproxima de Natal em porte populacional, dinamismo econômico e estrutura escolar, o que se reflete em resultados consistentemente superiores aos demais municípios da região metropolitana. As métricas de Kendall e Sen apontam tendência **positiva e estável**, especialmente em **Redação** e **Matemática**, garantindo pouca oscilação no ranking.
 
-    'Ceará-Mirim': """**Síntese do desempenho:** Apresenta **inconstância** ao longo da série histórica, marcada por altos e baixos semelhantes aos de Extremoz e por uma perda gradual de posições até ocupar a **6ª colocação** nos anos mais recentes.
-    Os resultados estatísticos mostram que Ceará-Mirim apresenta tendências positivas, mas com intensidade de crescimento inferior à maior parte dos municípios. Em Ciências da Natureza, registra Kendall de 0,471 e a menor inclinação de Sen da região,
-    com apenas 1,80 ponto por ano, indicando um ritmo de evolução mais lento. Em Linguagens e Códigos, apresenta Kendall de 0,559 e crescimento de 2,23 pontos anuais, ficando à frente apenas de Macaíba. Em Matemática, apesar de possuir um Kendall de 0,397, 
-    empatado com Macaíba, apresenta uma inclinação de Sen de 2,42 pontos por ano, alcançando a quarta posição regional. Redação demonstra um cenário relativamente melhor, com crescimento de 8,29 pontos anuais, ocupando a quarta posição nessa métrica, 
-    embora seu Kendall de 0,441 indique uma tendência menos consistente. No resultado geral, apresenta Kendall de 0,662 e inclinação de Sen de 3,26 pontos anuais, ficando à frente apenas de Macaíba nas duas medidas.
-    """
+Na análise estatística, o município apresenta desempenho bastante competitivo. Em **Matemática**, possui o maior Kendall da região (τ = 0,603), acompanhado de inclinação de Sen de **3,59 pontos/ano**. Em **Ciências da Natureza**, ocupa a segunda posição nas duas métricas (τ = 0,618 e **2,58 pontos/ano**), enquanto em **Linguagens e Códigos** registra τ = 0,647 (empatado com Extremoz) e crescimento de **2,81 pontos/ano**. Em **Redação**, mantém a segunda maior tendência pelo Kendall (τ = 0,529), embora sua inclinação de Sen (**8,09 pontos/ano**) fique abaixo de outros municípios. No resultado **Geral**, apresenta τ = 0,706 (empatado com Natal) e a terceira maior inclinação de Sen (**3,98 pontos/ano**), confirmando sua regularidade regional.""",
+
+    'São Gonçalo do Amarante': """**Síntese do desempenho:** Principal caso de **ascensão** no ranking anual (2009–2025), saindo das últimas posições no início da série para se consolidar em **3º lugar**, atrás apenas de Natal e Parnamirim.
+
+Esse avanço sugere melhorias na rede escolar local e maior integração com as oportunidades educacionais da capital. Estatisticamente, a trajetória ascendente é confirmada pelos valores positivos de **Kendall (τ$)** e pela**inclinação de Sen**, impulsionados sobretudo pelo crescimento em **Ciências da Natureza** e **Linguagens e Códigos** — desempenho que eleva a média geral do município acima do ritmo observado nos concorrentes diretos.
+
+Os resultados confirmam o destaque do município nas tendências de crescimento: lidera ambas as métricas em **Ciências da Natureza** (τ = 0,721 e **2,79 pontos/ano**) e em **Linguagens e Códigos** (τ = 0,676 e **3,29 pontos/ano**). Em **Redação**, alcança a segunda maior inclinação de Sen (**8,68 pontos/ano**), ficando atrás apenas de Natal, com Kendall de $0,471$. Em **Matemática**, apresenta resultados intermediários (τ = 0,515 e **3,50 pontos/ano**). No resultado **Geral**, registra o maior Kendall (τ = 0,721) e a segunda maior inclinação de Sen (**4,21 pontos/ano**), demonstrando uma das trajetórias mais consistentes da região.""",
+
+    'Extremoz': """**Síntese do desempenho:** Trajetória marcada por **oscilações (altos e baixos)** ao longo do período (2009–2025), iniciando a série em 5º lugar e alternando posições principalmente entre a **4ª e a 5ª colocação** em disputa direta com Macaíba e Ceará-Mirim.
+
+A análise por área do conhecimento revela ritmos desiguais: enquanto **Redação** e **Linguagens e Códigos** apresentam tendência de alta ao longo dos anos, **Ciências Humanas** demonstra maior instabilidade, o que explica as alternâncias frequentes de posição no ranking anual.
+
+Apesar das oscilações no ranking, os indicadores estatísticos apontam tendências positivas em todas as áreas. Seu melhor desempenho relativo aparece em **Linguagens e Códigos**, com Kendall de $0,647$ (empatado com Parnamirim) e a segunda maior inclinação de Sen (**2,91 pontos/ano**). Em **Redação**, mesmo com Kendall de $0,441$, alcança a terceira maior inclinação da região (**8,48 pontos/ano**). Já em **Ciências da Natureza** e **Matemática**, os avanços são mais modestos (**2,25** e **2,38 pontos/ano**, respectivamente). No resultado **Geral**, registra τ = 0,676 e crescimento de **3,53 pontos/ano**, mantendo-se em posição intermediária.""",
+
+    'Macaíba': """**Síntese do desempenho:** Iniciou a série histórica (2009–2025) em **3º lugar**, mas apresentou perda gradual de posições e forte alternância ao longo das edições, passando a disputar as colocações intermediárias e inferiores (entre **4º e 6º lugar**) com Extremoz e Ceará-Mirim.
+
+Embora tenha registrado momentos pontuais de recuperação no ranking, esses avanços não se sustentaram nas edições seguintes. Nos testes de tendência, essa falta de regularidade se reflete sobretudo em **Ciências Humanas**, evidenciando um comportamento menos estável quando comparado ao de Natal, Parnamirim e São Gonçalo do Amarante.
+
+Os indicadores estatísticos mostram que Macaíba apresenta as tendências de crescimento menos expressivas da região na maior parte das áreas. Ocupa as últimas posições nas duas métricas em **Ciências da Natureza** (τ = 0,456 e **1,92 ponto/ano**), possui a menor inclinação de Sen em **Linguagens e Códigos** (**2,02 pontos/ano**, com τ = 0,485) e o menor crescimento estimado em **Matemática** (**2,03 pontos/ano**, empatado com Ceará-Mirim em τ = 0,397). **Redação** representa seu cenário relativamente mais favorável (τ = 0,456, 4º lugar), embora com a menor inclinação (**7,77 pontos/ano**). No resultado **Geral**, registra os menores valores da região (τ = 0,632 e **2,81 pontos/ano**), reforçando a dificuldade em acompanhar o ritmo dos demais municípios.""",
+
+    'Ceará-Mirim': """**Síntese do desempenho:** Apresenta **inconstância** ao longo da série histórica (2009–2025), marcada por altos e baixos semelhantes aos de Extremoz e por uma perda gradual de posições até ocupar a **6ª colocação** nos anos mais recentes.
+
+Os resultados estatísticos mostram tendências positivas, porém com intensidade de crescimento inferior à da maior parte dos municípios analisados. Em **Ciências da Natureza**, registra Kendall de $0,471$ e a menor inclinação de Sen da região (**1,80 ponto/ano**), indicando um ritmo de evolução mais lento. Em **Linguagens e Códigos**, apresenta τ = 0,559 e crescimento de **2,23 pontos/ano**, ficando à frente apenas de Macaíba.
+
+Em **Matemática**, apesar do Kendall de $0,397$ (empatado com Macaíba), alcança a quarta posição regional na inclinação de Sen (**2,42 pontos/ano**). **Redação** demonstra um cenário relativamente melhor, com crescimento de **8,29 pontos/ano** (4ª posição nessa métrica), embora seu Kendall de $0,441$ indique menor consistência. No resultado **Geral**, apresenta τ = 0,662 e inclinação de Sen de **3,26 pontos/ano**, superando apenas Macaíba nas duas medidas.""",
 }
 
 OPCOES_DISCIPLINAS = [
@@ -645,7 +627,15 @@ def tela_perfil():
             )
             grafico_cidade.update_layout(
                 height=340,
-                showlegend=False,
+                showlegend=True,
+                legend=dict(
+                    orientation='h',
+                    yanchor='bottom',
+                    y=1.02,
+                    xanchor='right',
+                    x=1,
+                    title_text='',
+                ),
                 title=f'Evolução da Média Geral — {cidade_perfil} ({ano_inicio}–{ano_fim})',
             )
             aplicar_fundo_transparente(grafico_cidade)
@@ -678,6 +668,9 @@ def tela_perfil():
                         tau_txt = f'{tau:.3f}' if pd.notna(tau) else 'N/A'
                         p_txt = f'{p_val:.4f}' if pd.notna(p_val) else 'N/A'
                         sen_txt = f'{sen:+.2f}' if pd.notna(sen) else 'N/A'
+
+                        if p_txt != 'N/A' and p_val > 0.05:
+                            p_txt += '  \n :red[**:material/warning: Não Significativo**]'
 
                 st.metric(label=f'Média {ano_de_foco}', value=media_valor)
                 st.caption(
