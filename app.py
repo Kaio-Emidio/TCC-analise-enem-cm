@@ -206,6 +206,7 @@ FILTROS_PADRAO = {
     'filtro_ano_foco': 2025,
     'filtro_cidades': [],
     'filtro_disciplina': 'Geral',
+    'filtro_disciplinas_tendencia': [],
     'filtro_cidade_perfil': OPCOES_CIDADES[0],
     'filtro_materias_radar': AREAS_RADAR,
 }
@@ -283,6 +284,14 @@ def abrir_filtros():
                 ),
             )
 
+        if tela == 'tendencia':
+            disciplinas_tend = st.multiselect(
+                label='Selecione as disciplinas que deseja visualizar',
+                options=DISCIPLINAS_TENDENCIA,
+                default=st.session_state['filtro_disciplinas_tendencia_salvo'],
+                placeholder='Todas as disciplinas (ou selecione específicas)',
+            )
+
         aplicou = st.form_submit_button(
             label='Aplicar Filtros',
             type='primary',
@@ -306,6 +315,8 @@ def abrir_filtros():
             st.session_state['filtro_materias_radar_salvo'] = materias_radar
         if tela in ('temporal', 'ranking', 'distribuicao'):
             st.session_state['filtro_disciplina_salvo'] = disciplina
+        if tela == 'tendencia':
+            st.session_state['filtro_disciplinas_tendencia_salvo'] = disciplinas_tend
         st.rerun()
 
 @st.dialog('Tutorial Dashboard ENEM', width='large')
@@ -399,6 +410,7 @@ cidades_selecionadas = st.session_state['filtro_cidades_salvo']
 materias_radar_selecionadas = st.session_state['filtro_materias_radar_salvo']
 disciplina_selecionada = st.session_state['filtro_disciplina_salvo']
 cidade_perfil = st.session_state['filtro_cidade_perfil_salvo']
+disciplinas_tendencia_selecionadas = st.session_state['filtro_disciplinas_tendencia_salvo']
 
 # ==============================================================================
 # 7. TELAS DO DASHBOARD
@@ -536,10 +548,16 @@ def tela_tendencia():
                 if medias.empty:
                     st.info('Nenhum dado encontrado para os filtros selecionados.')
                 else:
+                    disciplinas_exibir = (
+                        disciplinas_tendencia_selecionadas
+                        if disciplinas_tendencia_selecionadas
+                        else DISCIPLINAS_TENDENCIA
+                    )
+
                     linhas = []
                     for municipio, grupo in medias.groupby('Município'):
                         anos_do_municipio = grupo['Ano'].astype(int)
-                        for disciplina in DISCIPLINAS_TENDENCIA:
+                        for disciplina in disciplinas_exibir:
                             notas = grupo[disciplina]
                             tau, p_valor = Dados.kendall(anos_do_municipio, notas)
                             linhas.append({
